@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  # MongoDB for Auth Service
+  mongodb:
+    image: mongo:7
+    container_name: elearning-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - elearning-network
+
+  # Redis for microservices transport (TCP alternative)
+  # Uncomment if you want to use Redis transporter instead of TCP
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: elearning-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - '6379:6379'
+  #   networks:
+  #     - elearning-network
+
+  # API Gateway - Main entry point for frontend
+  # api-gateway:
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/api-gateway/Dockerfile
+  #   container_name: elearning-api-gateway
+  #   restart: unless-stopped
+  #   ports:
+  #     - '3000:3000'
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - auth-service
+  #   networks:
+  #     - elearning-network
+
+  # Auth Service - Handles authentication and user management
+  # auth-service:
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/auth-service/Dockerfile
+  #   container_name: elearning-auth-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
+
+  # Placeholder for Instructor Service
+  # instructor-service:
+  #   (To be implemented)
+
+  # Placeholder for Course Service
+  # course-service:
+  #   (To be implemented)
+
+  # Placeholder for Payment Service
+  # payment-service:
+  #   (To be implemented)
+
+  # Placeholder for UI Config Service
+  # ui-config-service:
+  #   (To be implemented)
+
+  # Placeholder for Notification Service
+  # notification-service:
+  #   (To be implemented)
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  elearning-network:
+    driver: bridge
