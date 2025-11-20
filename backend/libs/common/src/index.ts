@@ -1,5 +1,7 @@
 // DTOs
 export * from './dto/auth.dto';
+export * from './dto/tenant.dto';
+export * from './dto/course.dto';
 
 // Decorators
 export * from './decorators/current-user.decorator';

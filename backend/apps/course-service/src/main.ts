@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { Transport, MicroserviceOptions } from '@nestjs/microservices';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -11,8 +12,16 @@ async function bootstrap() {
     },
   });
 
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
+
   await app.listen();
-  console.log(`Course Service is running on port ${process.env.COURSE_SERVICE_PORT || 3003}`);
+  console.log(`Course Service is running on ${process.env.COURSE_SERVICE_HOST}:${process.env.COURSE_SERVICE_PORT}`);
 }
 
 bootstrap();

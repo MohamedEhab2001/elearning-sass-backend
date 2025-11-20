@@ -61,13 +61,37 @@ services:
   #   networks:
   #     - elearning-network
 
-  # Placeholder for Instructor Service
+  # Instructor Service - Handles multi-tenancy and instructor profiles
   # instructor-service:
-  #   (To be implemented)
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/instructor-service/Dockerfile
+  #   container_name: elearning-instructor-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
 
-  # Placeholder for Course Service
+  # Course Service - Handles course content and structure
   # course-service:
-  #   (To be implemented)
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/course-service/Dockerfile
+  #   container_name: elearning-course-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
 
   # Placeholder for Payment Service
   # payment-service:

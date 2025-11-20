@@ -12,6 +12,8 @@
     "start:prod": "node dist/apps/api-gateway/main",
     "start:api-gateway": "nest start api-gateway --watch",
     "start:auth-service": "nest start auth-service --watch",
+    "start:instructor-service": "nest start instructor-service --watch",
+    "start:course-service": "nest start course-service --watch",
     "lint": "eslint \"{apps,libs}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
