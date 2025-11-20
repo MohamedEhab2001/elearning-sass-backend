@@ -90,6 +90,15 @@
         "tsConfigPath": "apps/tenant-service/tsconfig.app.json"
       }
     },
+    "progress-service": {
+      "type": "application",
+      "root": "apps/progress-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/progress-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/progress-service/tsconfig.app.json"
+      }
+    },
     "common": {
       "type": "library",
       "root": "libs/common",

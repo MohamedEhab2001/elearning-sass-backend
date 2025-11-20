@@ -12,6 +12,8 @@ import { CourseModule } from './modules/course/course.module';
 import { UiConfigModule } from './modules/ui-config/ui-config.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { InstructorsModule } from './modules/instructors/instructors.module';
+import { StudentProgressModule } from './modules/student-progress/student-progress.module';
+import { InstructorAnalyticsModule } from './modules/instructor-analytics/instructor-analytics.module';
 import { HealthController } from './health/health.controller';
 import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware';
 
@@ -31,6 +33,8 @@ import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware'
     UiConfigModule,
     PaymentsModule,
     InstructorsModule,
+    StudentProgressModule,
+    InstructorAnalyticsModule,
     // Future modules:
     // NotificationModule,
   ],
