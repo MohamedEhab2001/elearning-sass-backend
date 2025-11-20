@@ -10,6 +10,8 @@ import { TenantModule } from './modules/tenant/tenant.module';
 import { InstructorModule } from './modules/instructor/instructor.module';
 import { CourseModule } from './modules/course/course.module';
 import { UiConfigModule } from './modules/ui-config/ui-config.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { InstructorsModule } from './modules/instructors/instructors.module';
 import { HealthController } from './health/health.controller';
 import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware';
 
@@ -27,8 +29,9 @@ import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware'
     InstructorModule,
     CourseModule,
     UiConfigModule,
+    PaymentsModule,
+    InstructorsModule,
     // Future modules:
-    // PaymentModule,
     // NotificationModule,
   ],
   controllers: [HealthController],

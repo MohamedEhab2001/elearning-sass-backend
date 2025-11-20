@@ -3,6 +3,7 @@ export * from './dto/auth.dto';
 export * from './dto/tenant.dto';
 export * from './dto/course.dto';
 export * from './dto/ui-config.dto';
+export * from './dto/payment.dto';
 
 // Decorators
 export * from './decorators/current-user.decorator';

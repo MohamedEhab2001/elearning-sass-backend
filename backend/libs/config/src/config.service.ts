@@ -42,6 +42,13 @@ export class AppConfigService {
     };
   }
 
+  get paymentService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('PAYMENT_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('PAYMENT_SERVICE_PORT', 3004),
+    };
+  }
+
   get uiConfigService(): IMicroserviceConfig {
     return {
       host: this.configService.get<string>('UI_CONFIG_SERVICE_HOST', 'localhost'),

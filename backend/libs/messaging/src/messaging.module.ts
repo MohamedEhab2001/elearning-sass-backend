@@ -43,6 +43,18 @@ import { SERVICES } from './constants/services.constant';
         inject: [AppConfigService],
       },
       {
+        name: SERVICES.PAYMENT_SERVICE,
+        imports: [AppConfigModule],
+        useFactory: (configService: AppConfigService) => ({
+          transport: Transport.TCP,
+          options: {
+            host: configService.paymentService.host,
+            port: configService.paymentService.port,
+          },
+        }),
+        inject: [AppConfigService],
+      },
+      {
         name: SERVICES.UI_CONFIG_SERVICE,
         imports: [AppConfigModule],
         useFactory: (configService: AppConfigService) => ({
