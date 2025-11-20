@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { Transport, MicroserviceOptions } from '@nestjs/microservices';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -11,8 +12,16 @@ async function bootstrap() {
     },
   });
 
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
+
   await app.listen();
-  console.log(`UI Config Service is running on port ${process.env.UI_CONFIG_SERVICE_PORT || 3005}`);
+  console.log(`UI Config Service is running on ${process.env.UI_CONFIG_SERVICE_HOST}:${process.env.UI_CONFIG_SERVICE_PORT || 3005}`);
 }
 
 bootstrap();

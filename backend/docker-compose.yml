@@ -97,9 +97,21 @@ services:
   # payment-service:
   #   (To be implemented)
 
-  # Placeholder for UI Config Service
+  # UI Config Service - Handles server-driven UI configuration
   # ui-config-service:
-  #   (To be implemented)
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/ui-config-service/Dockerfile
+  #   container_name: elearning-ui-config-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
 
   # Placeholder for Notification Service
   # notification-service:

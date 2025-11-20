@@ -42,6 +42,13 @@ export class AppConfigService {
     };
   }
 
+  get uiConfigService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('UI_CONFIG_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('UI_CONFIG_SERVICE_PORT', 3007),
+    };
+  }
+
   get app(): IAppConfig {
     return {
       port: this.configService.get<number>('API_GATEWAY_PORT', 3000),
