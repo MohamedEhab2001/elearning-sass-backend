@@ -1,17 +1,26 @@
-import { Module } from '@nestjs/common';
+import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { AppConfigModule } from '@app/config';
 import { MessagingModule } from '@app/messaging';
+import { LoggerModule } from '@app/logger';
 import { JwtAuthGuard } from '@app/common';
 import { AuthModule } from './modules/auth/auth.module';
 import { TenantModule } from './modules/tenant/tenant.module';
 import { InstructorModule } from './modules/instructor/instructor.module';
 import { CourseModule } from './modules/course/course.module';
+import { HealthController } from './health/health.controller';
+import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware';
 
 @Module({
   imports: [
     AppConfigModule,
     MessagingModule,
+    LoggerModule,
+    ThrottlerModule.forRoot([{
+      ttl: Number(process.env.RATE_LIMIT_WINDOW_MS) / 1000 || 60,
+      limit: Number(process.env.RATE_LIMIT_MAX) || 100,
+    }]),
     AuthModule,
     TenantModule,
     InstructorModule,
@@ -21,6 +30,7 @@ import { CourseModule } from './modules/course/course.module';
     // UIConfigModule,
     // NotificationModule,
   ],
+  controllers: [HealthController],
   providers: [
     {
       // Apply JWT authentication globally
@@ -28,6 +38,15 @@ import { CourseModule } from './modules/course/course.module';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    {
+      // Apply rate limiting globally
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(CorrelationIdMiddleware).forRoutes('*');
+  }
+}
