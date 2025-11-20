@@ -81,6 +81,22 @@ services:
   # notification-service:
   #   (To be implemented)
 
+  # Placeholder for Progress Service
+  # progress-service:
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/progress-service/Dockerfile
+  #   container_name: elearning-progress-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
+
 volumes:
   mongodb_data:
     driver: local
