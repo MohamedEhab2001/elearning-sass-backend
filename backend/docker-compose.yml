@@ -81,6 +81,43 @@ services:
   # notification-service:
   #   (To be implemented)
 
+  # Email Service - Handles all email communications
+  # email-service:
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/email-service/Dockerfile
+  #   container_name: elearning-email-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #     - EMAIL_SERVICE_HOST=email-service
+  #     - EMAIL_SERVICE_PORT=3004
+  #   env_file:
+  #     - .env
+  #   networks:
+  #     - elearning-network
+
+  # Tenant Service - Handles custom domain management
+  # tenant-service:
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/tenant-service/Dockerfile
+  #   container_name: elearning-tenant-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #     - TENANT_SERVICE_HOST=tenant-service
+  #     - TENANT_SERVICE_PORT=3005
+  #     - EMAIL_SERVICE_HOST=email-service
+  #     - EMAIL_SERVICE_PORT=3004
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #     - email-service
+  #   networks:
+  #     - elearning-network
+
 volumes:
   mongodb_data:
     driver: local

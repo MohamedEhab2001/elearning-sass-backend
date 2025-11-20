@@ -1,6 +1,7 @@
-import { Injectable, UnauthorizedException, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, NotFoundException, BadRequestException, Inject } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
+import { ClientProxy } from '@nestjs/microservices';
 import { Model } from 'mongoose';
 import { randomBytes } from 'crypto';
 import { UserService } from '../user/user.service';
@@ -30,14 +31,34 @@ export class AuthService {
     private emailVerificationTokenModel: Model<EmailVerificationTokenDocument>,
     @InjectModel(PasswordResetToken.name)
     private passwordResetTokenModel: Model<PasswordResetTokenDocument>,
+    @Inject('EMAIL_SERVICE')
+    private emailClient: ClientProxy,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
     const user = await this.userService.create(registerDto);
 
-    // TODO: Generate email verification token and send email
-    // For now, we'll just create the token but not send the email
-    await this.createEmailVerificationToken(user._id.toString());
+    // Generate email verification token and send email
+    const token = await this.createEmailVerificationToken(user._id.toString());
+
+    // Send verification email (non-blocking)
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+    const verificationUrl = `${frontendUrl}/verify-email?token=${token}`;
+
+    try {
+      this.emailClient.emit('email_send_template', {
+        to: user.email,
+        templateKey: 'user_verification',
+        templateData: {
+          userName: user.name,
+          verificationUrl,
+          expiresInHours: 24,
+        },
+      });
+    } catch (error) {
+      // Log error but don't block registration
+      console.error('Failed to send verification email:', error);
+    }
 
     const tokens = await this.generateTokens(user);
 
@@ -141,11 +162,23 @@ export class AuthService {
 
     const token = await this.createEmailVerificationToken(user._id.toString());
 
-    // TODO: Send email with verification link
-    // const verificationUrl = `${this.configService.get('FRONTEND_URL')}/verify-email?token=${token}`;
-    // await this.emailService.sendVerificationEmail(user.email, verificationUrl);
+    // Send email with verification link
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+    const verificationUrl = `${frontendUrl}/verify-email?token=${token}`;
 
-    console.log(`Email verification token for ${user.email}: ${token}`);
+    try {
+      this.emailClient.emit('email_send_template', {
+        to: user.email,
+        templateKey: 'user_verification',
+        templateData: {
+          userName: user.name,
+          verificationUrl,
+          expiresInHours: 24,
+        },
+      });
+    } catch (error) {
+      console.error('Failed to send verification email:', error);
+    }
 
     return { message: 'Verification email sent' };
   }
@@ -181,11 +214,23 @@ export class AuthService {
 
     const token = await this.createPasswordResetToken(user._id.toString());
 
-    // TODO: Send email with password reset link
-    // const resetUrl = `${this.configService.get('FRONTEND_URL')}/reset-password?token=${token}`;
-    // await this.emailService.sendPasswordResetEmail(user.email, resetUrl);
+    // Send email with password reset link
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+    const resetUrl = `${frontendUrl}/reset-password?token=${token}`;
 
-    console.log(`Password reset token for ${user.email}: ${token}`);
+    try {
+      this.emailClient.emit('email_send_template', {
+        to: user.email,
+        templateKey: 'password_reset',
+        templateData: {
+          userName: user.name,
+          resetUrl,
+          expiresInHours: 1,
+        },
+      });
+    } catch (error) {
+      console.error('Failed to send password reset email:', error);
+    }
 
     return { message: 'Password reset email sent' };
   }
