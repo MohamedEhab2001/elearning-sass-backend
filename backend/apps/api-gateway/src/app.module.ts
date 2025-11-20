@@ -4,16 +4,18 @@ import { AppConfigModule } from '@app/config';
 import { MessagingModule } from '@app/messaging';
 import { JwtAuthGuard } from '@app/common';
 import { AuthModule } from './modules/auth/auth.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { InstructorsModule } from './modules/instructors/instructors.module';
 
 @Module({
   imports: [
     AppConfigModule,
     MessagingModule,
     AuthModule,
+    PaymentsModule,
+    InstructorsModule,
     // Future modules will be added here:
-    // InstructorModule,
     // CourseModule,
-    // PaymentModule,
     // UIConfigModule,
   ],
   providers: [

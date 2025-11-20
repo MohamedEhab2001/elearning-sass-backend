@@ -69,9 +69,23 @@ services:
   # course-service:
   #   (To be implemented)
 
-  # Placeholder for Payment Service
+  # Payment Service - Handles payments, payouts, and commission
   # payment-service:
-  #   (To be implemented)
+  #   build:
+  #     context: .
+  #     dockerfile: ./apps/payment-service/Dockerfile
+  #   container_name: elearning-payment-service
+  #   restart: unless-stopped
+  #   environment:
+  #     - NODE_ENV=development
+  #     - PAYMENT_SERVICE_HOST=payment-service
+  #     - PAYMENT_SERVICE_PORT=3004
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - elearning-network
 
   # Placeholder for UI Config Service
   # ui-config-service:

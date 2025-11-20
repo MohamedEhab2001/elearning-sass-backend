@@ -28,6 +28,20 @@ export class AppConfigService {
     };
   }
 
+  get courseService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('COURSE_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('COURSE_SERVICE_PORT', 3002),
+    };
+  }
+
+  get paymentService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('PAYMENT_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('PAYMENT_SERVICE_PORT', 3004),
+    };
+  }
+
   get app(): IAppConfig {
     return {
       port: this.configService.get<number>('API_GATEWAY_PORT', 3000),
