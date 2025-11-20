@@ -4,8 +4,9 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { AppConfigModule } from '@app/config';
 import { MessagingModule } from '@app/messaging';
 import { LoggerModule } from '@app/logger';
-import { JwtAuthGuard } from '@app/common';
+import { JwtAuthGuard, RolesGuard } from '@app/common';
 import { AuthModule } from './modules/auth/auth.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { TenantModule } from './modules/tenant/tenant.module';
 import { InstructorModule } from './modules/instructor/instructor.module';
 import { CourseModule } from './modules/course/course.module';
@@ -27,6 +28,7 @@ import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware'
       limit: Number(process.env.RATE_LIMIT_MAX) || 100,
     }]),
     AuthModule,
+    AdminModule,
     TenantModule,
     InstructorModule,
     CourseModule,
@@ -45,6 +47,11 @@ import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware'
       // Routes can opt-out using @Public() decorator
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      // Apply role-based access control globally
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
     {
       // Apply rate limiting globally

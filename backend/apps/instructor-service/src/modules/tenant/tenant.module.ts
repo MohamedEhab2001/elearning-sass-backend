@@ -6,9 +6,7 @@ import { Tenant, TenantSchema } from '../../schemas/tenant.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([
-      { name: Tenant.name, schema: TenantSchema },
-    ]),
+    MongooseModule.forFeature([{ name: Tenant.name, schema: TenantSchema }]),
   ],
   controllers: [TenantController],
   providers: [TenantService],

@@ -3,6 +3,13 @@ import { Document, Types } from 'mongoose';
 
 export type CourseDocument = Course & Document;
 
+export enum CourseStatus {
+  DRAFT = 'draft',
+  PUBLISHED = 'published',
+  BLOCKED = 'blocked',
+  ARCHIVED = 'archived',
+}
+
 /**
  * Course Schema - Main course entity in the multi-tenant system
  * Each course belongs to a tenant and is created by an instructor
@@ -26,11 +33,11 @@ export class Course {
 
   @Prop({
     type: String,
-    enum: ['draft', 'published', 'archived'],
-    default: 'draft',
+    enum: Object.values(CourseStatus),
+    default: CourseStatus.DRAFT,
     index: true,
   })
-  status: string;
+  status: CourseStatus;
 
   @Prop({ type: String })
   thumbnailUrl?: string;
@@ -73,3 +80,4 @@ CourseSchema.index({ tenantId: 1, slug: 1 }, { unique: true }); // Unique slug p
 CourseSchema.index({ tenantId: 1, status: 1 });
 CourseSchema.index({ instructorId: 1 });
 CourseSchema.index({ tags: 1 });
+CourseSchema.index({ status: 1 });

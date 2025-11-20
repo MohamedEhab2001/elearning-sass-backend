@@ -18,7 +18,7 @@ export class PayoutRequest {
   @Prop({ required: true, index: true })
   tenantId: string;
 
-  @Prop({ required: true })
+  @Prop({ required: true, type: Number })
   amount: number;
 
   @Prop({ required: true, default: 'EGP' })
@@ -26,7 +26,7 @@ export class PayoutRequest {
 
   @Prop({
     type: String,
-    enum: PayoutRequestStatus,
+    enum: Object.values(PayoutRequestStatus),
     default: PayoutRequestStatus.REQUESTED,
     index: true,
   })
@@ -39,13 +39,22 @@ export class PayoutRequest {
   processedAt?: Date;
 
   @Prop({ type: String })
+  payoutMethod?: string;
+
+  @Prop({ type: String })
   adminNote?: string;
 
   @Prop({ type: String })
-  payoutMethod?: string;
+  transactionId?: string;
 
   @Prop({ type: Object })
   metadata?: Record<string, any>;
+
+  @Prop()
+  createdAt?: Date;
+
+  @Prop()
+  updatedAt?: Date;
 }
 
 export const PayoutRequestSchema = SchemaFactory.createForClass(PayoutRequest);
@@ -53,3 +62,4 @@ export const PayoutRequestSchema = SchemaFactory.createForClass(PayoutRequest);
 // Compound indexes for efficient queries
 PayoutRequestSchema.index({ tenantId: 1, instructorId: 1, createdAt: -1 });
 PayoutRequestSchema.index({ status: 1, requestedAt: -1 });
+PayoutRequestSchema.index({ instructorId: 1 });

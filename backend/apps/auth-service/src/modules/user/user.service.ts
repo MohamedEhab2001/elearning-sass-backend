@@ -72,4 +72,59 @@ export class UserService {
 
     return user;
   }
+
+  // Admin methods
+  async getInstructors(query: { page?: number; limit?: number; status?: string }) {
+    const page = query.page || 1;
+    const limit = query.limit || 10;
+    const skip = (page - 1) * limit;
+
+    const filter: any = { role: UserRole.INSTRUCTOR };
+    if (query.status) {
+      filter.status = query.status;
+    }
+
+    const [items, total] = await Promise.all([
+      this.userModel
+        .find(filter)
+        .select('-passwordHash')
+        .skip(skip)
+        .limit(limit)
+        .sort({ createdAt: -1 })
+        .lean(),
+      this.userModel.countDocuments(filter),
+    ]);
+
+    return { items, total, page, limit };
+  }
+
+  async updateInstructorStatus(instructorId: string, status: string): Promise<UserDocument> {
+    const user = await this.userModel.findById(instructorId);
+
+    if (!user) {
+      throw new NotFoundException('Instructor not found');
+    }
+
+    if (user.role !== UserRole.INSTRUCTOR) {
+      throw new ConflictException('User is not an instructor');
+    }
+
+    // Store status in a custom field (for now, we'll use a generic field approach)
+    // TODO: Add a 'status' field to the User schema for better type safety
+    const updatedUser = await this.userModel.findByIdAndUpdate(
+      instructorId,
+      { $set: { instructorStatus: status } },
+      { new: true },
+    );
+
+    return updatedUser!;
+  }
+
+  async getInstructorsCount(): Promise<number> {
+    return this.userModel.countDocuments({ role: UserRole.INSTRUCTOR });
+  }
+
+  async getStudentsCount(): Promise<number> {
+    return this.userModel.countDocuments({ role: UserRole.STUDENT });
+  }
 }

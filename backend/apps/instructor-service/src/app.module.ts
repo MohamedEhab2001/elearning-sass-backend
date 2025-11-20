@@ -12,6 +12,7 @@ import { InstructorModule } from './modules/instructor/instructor.module';
  * - Instructor profile management
  * - Multi-tenant isolation logic
  * - Branding and white-labeling configuration
+ * - Admin operations for tenant management
  *
  * Multi-tenancy approach:
  * - Each tenant represents an instructor's academy instance

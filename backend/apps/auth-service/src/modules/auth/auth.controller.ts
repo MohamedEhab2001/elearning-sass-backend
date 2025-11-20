@@ -55,4 +55,25 @@ export class AuthController {
   async resetPassword(@Payload() dto: ResetPasswordDto) {
     return this.authService.resetPassword(dto);
   }
+
+  // Admin endpoints
+  @MessagePattern(AUTH_PATTERNS.ADMIN_GET_INSTRUCTORS)
+  async adminGetInstructors(@Payload() query: any) {
+    return this.authService.getInstructors(query);
+  }
+
+  @MessagePattern(AUTH_PATTERNS.ADMIN_UPDATE_INSTRUCTOR_STATUS)
+  async adminUpdateInstructorStatus(@Payload() data: { instructorId: string; status: string }) {
+    return this.authService.updateInstructorStatus(data.instructorId, data.status);
+  }
+
+  @MessagePattern(AUTH_PATTERNS.ADMIN_GET_INSTRUCTORS_COUNT)
+  async adminGetInstructorsCount() {
+    return this.authService.getInstructorsCount();
+  }
+
+  @MessagePattern(AUTH_PATTERNS.ADMIN_GET_STUDENTS_COUNT)
+  async adminGetStudentsCount() {
+    return this.authService.getStudentsCount();
+  }
 }

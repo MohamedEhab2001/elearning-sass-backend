@@ -13,6 +13,7 @@ import { LessonModule } from './modules/lesson/lesson.module';
  * - Course content management (sections and lessons)
  * - Multi-tenant isolation (courses belong to tenants)
  * - Different lesson types (video, pdf, quiz, text)
+ * - Admin operations for course management
  *
  * Integration points:
  * - Works with instructor-service for instructor details
