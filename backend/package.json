@@ -12,6 +12,7 @@
     "start:prod": "node dist/apps/api-gateway/main",
     "start:api-gateway": "nest start api-gateway --watch",
     "start:auth-service": "nest start auth-service --watch",
+    "start:tenant-service": "nest start tenant-service --watch",
     "lint": "eslint \"{apps,libs}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",

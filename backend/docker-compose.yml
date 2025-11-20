@@ -61,6 +61,10 @@ services:
   #   networks:
   #     - elearning-network
 
+  # Placeholder for Tenant Service
+  # tenant-service:
+  #   (To be implemented)
+
   # Placeholder for Instructor Service
   # instructor-service:
   #   (To be implemented)
