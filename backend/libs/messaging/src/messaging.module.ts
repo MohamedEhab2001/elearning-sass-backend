@@ -19,6 +19,18 @@ import { SERVICES } from './constants/services.constant';
         inject: [AppConfigService],
       },
       {
+        name: SERVICES.EMAIL_SERVICE,
+        imports: [AppConfigModule],
+        useFactory: (configService: AppConfigService) => ({
+          transport: Transport.TCP,
+          options: {
+            host: configService.emailService.host,
+            port: configService.emailService.port,
+          },
+        }),
+        inject: [AppConfigService],
+      },
+      {
         name: SERVICES.INSTRUCTOR_SERVICE,
         imports: [AppConfigModule],
         useFactory: (configService: AppConfigService) => ({

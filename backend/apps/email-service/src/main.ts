@@ -8,7 +8,7 @@ async function bootstrap() {
     transport: Transport.TCP,
     options: {
       host: process.env.EMAIL_SERVICE_HOST || 'localhost',
-      port: parseInt(process.env.EMAIL_SERVICE_PORT || '3004', 10),
+      port: parseInt(process.env.EMAIL_SERVICE_PORT || '3007', 10),
     },
   });
 

@@ -1,9 +1,10 @@
-import { Injectable, UnauthorizedException, NotFoundException, BadRequestException, Inject } from '@nestjs/common';
+import { Injectable, UnauthorizedException, NotFoundException, BadRequestException, Inject, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { ClientProxy } from '@nestjs/microservices';
 import { Model } from 'mongoose';
 import { randomBytes } from 'crypto';
+import { firstValueFrom } from 'rxjs';
 import { UserService } from '../user/user.service';
 import {
   RegisterDto,
@@ -18,21 +19,23 @@ import {
   IJwtPayload,
 } from '@app/common';
 import { AppConfigService } from '@app/config';
+import { SERVICES, EMAIL_PATTERNS } from '@app/messaging';
 import { EmailVerificationToken, EmailVerificationTokenDocument } from '../../schemas/email-verification-token.schema';
 import { PasswordResetToken, PasswordResetTokenDocument } from '../../schemas/password-reset-token.schema';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private userService: UserService,
     private jwtService: JwtService,
     private configService: AppConfigService,
+    @Inject(SERVICES.EMAIL_SERVICE) private emailClient: ClientProxy,
     @InjectModel(EmailVerificationToken.name)
     private emailVerificationTokenModel: Model<EmailVerificationTokenDocument>,
     @InjectModel(PasswordResetToken.name)
     private passwordResetTokenModel: Model<PasswordResetTokenDocument>,
-    @Inject('EMAIL_SERVICE')
-    private emailClient: ClientProxy,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
@@ -41,24 +44,10 @@ export class AuthService {
     // Generate email verification token and send email
     const token = await this.createEmailVerificationToken(user._id.toString());
 
-    // Send verification email (non-blocking)
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
-    const verificationUrl = `${frontendUrl}/verify-email?token=${token}`;
-
-    try {
-      this.emailClient.emit('email_send_template', {
-        to: user.email,
-        templateKey: 'user_verification',
-        templateData: {
-          userName: user.name,
-          verificationUrl,
-          expiresInHours: 24,
-        },
-      });
-    } catch (error) {
-      // Log error but don't block registration
-      console.error('Failed to send verification email:', error);
-    }
+    // Send verification email (async, don't block user registration)
+    this.sendVerificationEmail(user.email, user.name, token).catch((error) => {
+      this.logger.error(`Failed to send verification email to ${user.email}`, error);
+    });
 
     const tokens = await this.generateTokens(user);
 
@@ -162,23 +151,10 @@ export class AuthService {
 
     const token = await this.createEmailVerificationToken(user._id.toString());
 
-    // Send email with verification link
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
-    const verificationUrl = `${frontendUrl}/verify-email?token=${token}`;
-
-    try {
-      this.emailClient.emit('email_send_template', {
-        to: user.email,
-        templateKey: 'user_verification',
-        templateData: {
-          userName: user.name,
-          verificationUrl,
-          expiresInHours: 24,
-        },
-      });
-    } catch (error) {
-      console.error('Failed to send verification email:', error);
-    }
+    // Send verification email (async)
+    this.sendVerificationEmail(user.email, user.name, token).catch((error) => {
+      this.logger.error(`Failed to send verification email to ${user.email}`, error);
+    });
 
     return { message: 'Verification email sent' };
   }
@@ -214,23 +190,10 @@ export class AuthService {
 
     const token = await this.createPasswordResetToken(user._id.toString());
 
-    // Send email with password reset link
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
-    const resetUrl = `${frontendUrl}/reset-password?token=${token}`;
-
-    try {
-      this.emailClient.emit('email_send_template', {
-        to: user.email,
-        templateKey: 'password_reset',
-        templateData: {
-          userName: user.name,
-          resetUrl,
-          expiresInHours: 1,
-        },
-      });
-    } catch (error) {
-      console.error('Failed to send password reset email:', error);
-    }
+    // Send password reset email (async)
+    this.sendPasswordResetEmail(user.email, user.name, token).catch((error) => {
+      this.logger.error(`Failed to send password reset email to ${user.email}`, error);
+    });
 
     return { message: 'Password reset email sent' };
   }
@@ -316,6 +279,67 @@ export class AuthService {
 
     await resetToken.save();
     return token;
+  }
+
+  /**
+   * Send verification email via email-service
+   * TODO: Move FRONTEND_URL to config
+   */
+  private async sendVerificationEmail(email: string, name: string, token: string): Promise<void> {
+    try {
+      const frontendUrl = this.configService.get('FRONTEND_URL') || 'http://localhost:3001';
+      const verificationLink = `${frontendUrl}/verify-email?token=${token}`;
+
+      const result = await firstValueFrom(
+        this.emailClient.send(EMAIL_PATTERNS.USER_VERIFICATION, {
+          to: email,
+          variables: {
+            name,
+            verificationLink,
+          },
+        }),
+      );
+
+      if (result.success) {
+        this.logger.log(`Verification email sent successfully to ${email}`);
+      } else {
+        this.logger.error(`Failed to send verification email: ${result.error}`);
+      }
+    } catch (error) {
+      this.logger.error(`Error sending verification email`, error);
+      throw error;
+    }
+  }
+
+  /**
+   * Send password reset email via email-service
+   * TODO: Move FRONTEND_URL to config
+   * TODO: Consider rate limiting for password reset emails
+   */
+  private async sendPasswordResetEmail(email: string, name: string, token: string): Promise<void> {
+    try {
+      const frontendUrl = this.configService.get('FRONTEND_URL') || 'http://localhost:3001';
+      const resetLink = `${frontendUrl}/reset-password?token=${token}`;
+
+      const result = await firstValueFrom(
+        this.emailClient.send(EMAIL_PATTERNS.PASSWORD_RESET, {
+          to: email,
+          variables: {
+            name,
+            resetLink,
+          },
+        }),
+      );
+
+      if (result.success) {
+        this.logger.log(`Password reset email sent successfully to ${email}`);
+      } else {
+        this.logger.error(`Failed to send password reset email: ${result.error}`);
+      }
+    } catch (error) {
+      this.logger.error(`Error sending password reset email`, error);
+      throw error;
+    }
   }
 
   // Admin methods

@@ -39,3 +39,20 @@ export class SendTemplateEmailDto {
   @IsOptional()
   from?: string;
 }
+
+// Alternative simpler DTO from incoming branch
+export class SendEmailDto {
+  @IsString({ each: true })
+  to: string | string[];
+
+  @IsString()
+  subject: string;
+
+  @IsOptional()
+  @IsString()
+  html?: string;
+
+  @IsOptional()
+  @IsString()
+  text?: string;
+}

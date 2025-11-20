@@ -24,6 +24,13 @@ export const TENANT_PATTERNS = {
   FIND_BY_ID: { cmd: 'tenant.find-by-id' },
   UPDATE: { cmd: 'tenant.update' },
   DEACTIVATE: { cmd: 'tenant.deactivate' },
+  FIND_BY_OWNER_INSTRUCTOR_ID: { cmd: 'tenant.find-by-owner-instructor-id' },
+  UPDATE_DOMAIN_CONFIG: { cmd: 'tenant.update-domain-config' },
+  REGENERATE_DOMAIN_VERIFICATION_TOKEN: { cmd: 'tenant.regenerate-domain-verification-token' },
+  VERIFY_DOMAIN: { cmd: 'tenant.verify-domain' },
+  BLOCK_DOMAIN: { cmd: 'tenant.block-domain' },
+  FIND_BY_HOST: { cmd: 'tenant.find-by-host' },
+  LIST_DOMAINS_FOR_ADMIN: { cmd: 'tenant.list-domains-for-admin' },
 } as const;
 
 // Instructor Service Message Patterns
@@ -149,15 +156,14 @@ export const NOTIFICATION_PATTERNS = {
   // TODO: Add notification service patterns
 } as const;
 
-// Tenant Service Message Patterns
-export const TENANT_PATTERNS = {
-  CREATE: { cmd: 'tenant.create' },
-  FIND_BY_ID: { cmd: 'tenant.find-by-id' },
-  FIND_BY_OWNER_INSTRUCTOR_ID: { cmd: 'tenant.find-by-owner-instructor-id' },
-  UPDATE_DOMAIN_CONFIG: { cmd: 'tenant.update-domain-config' },
-  REGENERATE_DOMAIN_VERIFICATION_TOKEN: { cmd: 'tenant.regenerate-domain-verification-token' },
-  VERIFY_DOMAIN: { cmd: 'tenant.verify-domain' },
-  BLOCK_DOMAIN: { cmd: 'tenant.block-domain' },
-  FIND_BY_HOST: { cmd: 'tenant.find-by-host' },
-  LIST_DOMAINS_FOR_ADMIN: { cmd: 'tenant.list-domains-for-admin' },
+// Email Service Message Patterns
+export const EMAIL_PATTERNS = {
+  SEND_RAW: { cmd: 'email.send-raw' },
+  SEND_TEMPLATE: { cmd: 'email.send-template' },
+  USER_VERIFICATION: { cmd: 'email.user-verification' },
+  PASSWORD_RESET: { cmd: 'email.password-reset' },
+  COURSE_PURCHASE_RECEIPT: { cmd: 'email.course-purchase-receipt' },
+  PAYOUT_STATUS: { cmd: 'email.payout-status' },
+  DOMAIN_VERIFICATION: { cmd: 'email.domain-verification' },
+  HEALTH_CHECK: { cmd: 'email.health-check' },
 } as const;

@@ -6,6 +6,7 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { UserModule } from '../user/user.module';
 import { AppConfigModule, AppConfigService } from '@app/config';
+import { MessagingModule } from '@app/messaging';
 import { EmailVerificationToken, EmailVerificationTokenSchema } from '../../schemas/email-verification-token.schema';
 import { PasswordResetToken, PasswordResetTokenSchema } from '../../schemas/password-reset-token.schema';
 
@@ -13,6 +14,7 @@ import { PasswordResetToken, PasswordResetTokenSchema } from '../../schemas/pass
   imports: [
     UserModule,
     AppConfigModule,
+    MessagingModule,
     MongooseModule.forFeature([
       { name: EmailVerificationToken.name, schema: EmailVerificationTokenSchema },
       { name: PasswordResetToken.name, schema: PasswordResetTokenSchema },

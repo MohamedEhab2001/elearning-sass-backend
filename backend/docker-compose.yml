@@ -131,7 +131,7 @@ services:
   # notification-service:
   #   (To be implemented)
 
-  # Email Service - Handles all email communications
+  # Email Service - Handles all email communications via ZeptoMail SMTP
   # email-service:
   #   build:
   #     context: .
@@ -141,7 +141,7 @@ services:
   #   environment:
   #     - NODE_ENV=development
   #     - EMAIL_SERVICE_HOST=email-service
-  #     - EMAIL_SERVICE_PORT=3005
+  #     - EMAIL_SERVICE_PORT=3007
   #   env_file:
   #     - .env
   #   networks:
@@ -159,7 +159,7 @@ services:
   #     - TENANT_SERVICE_HOST=tenant-service
   #     - TENANT_SERVICE_PORT=3006
   #     - EMAIL_SERVICE_HOST=email-service
-  #     - EMAIL_SERVICE_PORT=3005
+  #     - EMAIL_SERVICE_PORT=3007
   #   env_file:
   #     - .env
   #   depends_on:
