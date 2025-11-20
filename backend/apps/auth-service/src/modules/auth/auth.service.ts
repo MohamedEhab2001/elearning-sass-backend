@@ -272,4 +272,21 @@ export class AuthService {
     await resetToken.save();
     return token;
   }
+
+  // Admin methods
+  async getInstructors(query: any) {
+    return this.userService.getInstructors(query);
+  }
+
+  async updateInstructorStatus(instructorId: string, status: string) {
+    return this.userService.updateInstructorStatus(instructorId, status);
+  }
+
+  async getInstructorsCount() {
+    return this.userService.getInstructorsCount();
+  }
+
+  async getStudentsCount() {
+    return this.userService.getStudentsCount();
+  }
 }

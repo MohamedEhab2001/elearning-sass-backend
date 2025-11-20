@@ -1,14 +1,24 @@
 import { Module } from '@nestjs/common';
-import { AppConfigModule } from '@app/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import { AppConfigModule, AppConfigService } from '@app/config';
+import { TenantModule } from './modules/tenant/tenant.module';
 
-// TODO: Implement instructor service functionality
-// This service will handle:
+// TODO: Future implementations:
 // - Instructor profile management
 // - Academy configuration per instructor
 // - Instructor dashboard data
-// - Multi-tenancy logic for instructor isolation
 
 @Module({
-  imports: [AppConfigModule],
+  imports: [
+    AppConfigModule,
+    MongooseModule.forRootAsync({
+      imports: [AppConfigModule],
+      useFactory: (configService: AppConfigService) => ({
+        uri: configService.database.uri,
+      }),
+      inject: [AppConfigService],
+    }),
+    TenantModule,
+  ],
 })
 export class AppModule {}

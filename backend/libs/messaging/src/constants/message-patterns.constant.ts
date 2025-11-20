@@ -8,21 +8,39 @@ export const AUTH_PATTERNS = {
   VERIFY_EMAIL: { cmd: 'auth.verify-email' },
   PASSWORD_RESET_REQUEST: { cmd: 'auth.password-reset-request' },
   PASSWORD_RESET: { cmd: 'auth.password-reset' },
+  // Admin patterns
+  ADMIN_GET_INSTRUCTORS: { cmd: 'auth.admin.get-instructors' },
+  ADMIN_UPDATE_INSTRUCTOR_STATUS: { cmd: 'auth.admin.update-instructor-status' },
+  ADMIN_GET_INSTRUCTORS_COUNT: { cmd: 'auth.admin.get-instructors-count' },
+  ADMIN_GET_STUDENTS_COUNT: { cmd: 'auth.admin.get-students-count' },
 } as const;
 
-// Instructor Service Message Patterns (for future implementation)
+// Instructor Service Message Patterns
 export const INSTRUCTOR_PATTERNS = {
-  // TODO: Add instructor service patterns
+  // Admin patterns for tenant management
+  ADMIN_GET_TENANTS: { cmd: 'instructor.admin.get-tenants' },
+  ADMIN_UPDATE_TENANT_STATUS: { cmd: 'instructor.admin.update-tenant-status' },
+  ADMIN_GET_TENANTS_COUNT: { cmd: 'instructor.admin.get-tenants-count' },
 } as const;
 
-// Course Service Message Patterns (for future implementation)
+// Course Service Message Patterns
 export const COURSE_PATTERNS = {
-  // TODO: Add course service patterns
+  // Admin patterns
+  ADMIN_GET_COURSES: { cmd: 'course.admin.get-courses' },
+  ADMIN_UPDATE_COURSE_STATUS: { cmd: 'course.admin.update-course-status' },
+  ADMIN_GET_COURSES_COUNT: { cmd: 'course.admin.get-courses-count' },
 } as const;
 
-// Payment Service Message Patterns (for future implementation)
+// Payment Service Message Patterns
 export const PAYMENT_PATTERNS = {
-  // TODO: Add payment service patterns
+  // Admin patterns
+  ADMIN_GET_FINANCIAL_OVERVIEW: { cmd: 'payment.admin.get-financial-overview' },
+  ADMIN_GET_COMMISSION_TIERS: { cmd: 'payment.admin.get-commission-tiers' },
+  ADMIN_CREATE_COMMISSION_TIER: { cmd: 'payment.admin.create-commission-tier' },
+  ADMIN_UPDATE_COMMISSION_TIER: { cmd: 'payment.admin.update-commission-tier' },
+  ADMIN_DELETE_COMMISSION_TIER: { cmd: 'payment.admin.delete-commission-tier' },
+  ADMIN_GET_PAYOUT_REQUESTS: { cmd: 'payment.admin.get-payout-requests' },
+  ADMIN_UPDATE_PAYOUT_REQUEST: { cmd: 'payment.admin.update-payout-request' },
 } as const;
 
 // UI Config Service Message Patterns (for future implementation)
