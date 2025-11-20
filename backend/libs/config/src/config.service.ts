@@ -49,6 +49,13 @@ export class AppConfigService {
     };
   }
 
+  get tenantService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('TENANT_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('TENANT_SERVICE_PORT', 3006),
+    };
+  }
+
   get uiConfigService(): IMicroserviceConfig {
     return {
       host: this.configService.get<string>('UI_CONFIG_SERVICE_HOST', 'localhost'),

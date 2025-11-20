@@ -8,7 +8,7 @@ async function bootstrap() {
     transport: Transport.TCP,
     options: {
       host: process.env.TENANT_SERVICE_HOST || 'localhost',
-      port: parseInt(process.env.TENANT_SERVICE_PORT || '3005', 10),
+      port: parseInt(process.env.TENANT_SERVICE_PORT || '3006', 10),
     },
   });
 

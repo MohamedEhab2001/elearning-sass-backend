@@ -15,6 +15,7 @@
     "start:instructor-service": "nest start instructor-service --watch",
     "start:course-service": "nest start course-service --watch",
     "start:ui-config-service": "nest start ui-config-service --watch",
+    "start:tenant-service": "nest start tenant-service --watch",
     "lint": "eslint \"{apps,libs}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",

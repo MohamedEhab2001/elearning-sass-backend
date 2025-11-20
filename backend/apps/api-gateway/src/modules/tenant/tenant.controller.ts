@@ -4,9 +4,12 @@ import {
   Get,
   Put,
   Delete,
+  Patch,
   Body,
   Param,
   UseGuards,
+  NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { TenantService } from './tenant.service';
 import {
@@ -16,6 +19,7 @@ import {
   CurrentUser,
   IJwtPayload,
 } from '@app/common';
+import { UpdateDomainConfigDto } from './dto';
 
 /**
  * Tenant Controller - REST API for tenant management
@@ -23,6 +27,9 @@ import {
  * Endpoints:
  * - POST /tenants - Create new tenant (academy)
  * - GET /tenants/me - Get tenants for current user
+ * - GET /tenants/me/domain-config - Get domain configuration for current user's tenant
+ * - PATCH /tenants/me/domain-config - Update domain configuration
+ * - POST /tenants/me/domain-config/regenerate-token - Regenerate domain verification token
  * - GET /tenants/slug/:slug - Get tenant by slug (public)
  * - GET /tenants/:id - Get tenant by ID
  * - PUT /tenants/:id - Update tenant
@@ -47,6 +54,76 @@ export class TenantController {
   @Get('me')
   async getMyTenants(@CurrentUser() user: IJwtPayload) {
     return this.tenantService.findByOwner(user.sub);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('me/domain-config')
+  async getDomainConfig(@CurrentUser() user: IJwtPayload) {
+    // TODO: Add proper role check to ensure user is instructor/tenant owner
+    // For now, we assume the user ID is the instructor ID
+    const tenant = await this.tenantService.getTenantByOwnerInstructorId(user.sub);
+
+    if (!tenant) {
+      throw new NotFoundException('No tenant found for current instructor');
+    }
+
+    return {
+      tenantId: tenant._id || tenant.id,
+      subdomain: tenant.subdomain,
+      customDomain: tenant.customDomain,
+      domainStatus: tenant.domainStatus,
+      domainVerificationToken: tenant.domainVerificationToken,
+    };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('me/domain-config')
+  async updateDomainConfig(
+    @CurrentUser() user: IJwtPayload,
+    @Body() updateDomainConfigDto: UpdateDomainConfigDto,
+  ) {
+    // TODO: Add robust ownership check
+    const tenant = await this.tenantService.getTenantByOwnerInstructorId(user.sub);
+
+    if (!tenant) {
+      throw new NotFoundException('No tenant found for current instructor');
+    }
+
+    const tenantId = tenant._id || tenant.id;
+    const updatedTenant = await this.tenantService.updateDomainConfig(
+      tenantId,
+      updateDomainConfigDto,
+    );
+
+    return {
+      tenantId: updatedTenant._id || updatedTenant.id,
+      subdomain: updatedTenant.subdomain,
+      customDomain: updatedTenant.customDomain,
+      domainStatus: updatedTenant.domainStatus,
+      domainVerificationToken: updatedTenant.domainVerificationToken,
+    };
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('me/domain-config/regenerate-token')
+  async regenerateToken(@CurrentUser() user: IJwtPayload) {
+    // TODO: Add robust ownership check
+    const tenant = await this.tenantService.getTenantByOwnerInstructorId(user.sub);
+
+    if (!tenant) {
+      throw new NotFoundException('No tenant found for current instructor');
+    }
+
+    const tenantId = tenant._id || tenant.id;
+    const updatedTenant = await this.tenantService.regenerateDomainVerificationToken(tenantId);
+
+    return {
+      tenantId: updatedTenant._id || updatedTenant.id,
+      subdomain: updatedTenant.subdomain,
+      customDomain: updatedTenant.customDomain,
+      domainStatus: updatedTenant.domainStatus,
+      domainVerificationToken: updatedTenant.domainVerificationToken,
+    };
   }
 
   @Get('slug/:slug')

@@ -8,6 +8,7 @@ import { JwtAuthGuard, RolesGuard } from '@app/common';
 import { AuthModule } from './modules/auth/auth.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { TenantModule } from './modules/tenant/tenant.module';
+import { PublicModule } from './modules/public/public.module';
 import { InstructorModule } from './modules/instructor/instructor.module';
 import { CourseModule } from './modules/course/course.module';
 import { UiConfigModule } from './modules/ui-config/ui-config.module';
@@ -30,6 +31,7 @@ import { CorrelationIdMiddleware } from './middleware/correlation-id.middleware'
     AuthModule,
     AdminModule,
     TenantModule,
+    PublicModule,
     InstructorModule,
     CourseModule,
     UiConfigModule,
