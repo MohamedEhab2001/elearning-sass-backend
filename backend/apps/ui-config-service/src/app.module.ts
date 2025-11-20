@@ -1,15 +1,25 @@
 import { Module } from '@nestjs/common';
-import { AppConfigModule } from '@app/config';
-
-// TODO: Implement UI config service functionality
-// This service will handle:
-// - Server-driven UI configuration
-// - Theme customization per instructor/academy
-// - Branding (colors, logos, fonts)
-// - Layout preferences
-// - Feature flags per academy
+import { MongooseModule } from '@nestjs/mongoose';
+import { AppConfigModule, AppConfigService } from '@app/config';
+import { TemplateModule } from './modules/template/template.module';
+import { PageModule } from './modules/page/page.module';
+import { SectionModule } from './modules/section/section.module';
+import { ThemeModule } from './modules/theme/theme.module';
 
 @Module({
-  imports: [AppConfigModule],
+  imports: [
+    AppConfigModule,
+    MongooseModule.forRootAsync({
+      imports: [AppConfigModule],
+      useFactory: (configService: AppConfigService) => ({
+        uri: configService.database.uri,
+      }),
+      inject: [AppConfigService],
+    }),
+    TemplateModule,
+    PageModule,
+    SectionModule,
+    ThemeModule,
+  ],
 })
 export class AppModule {}

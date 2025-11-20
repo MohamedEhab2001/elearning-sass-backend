@@ -18,20 +18,19 @@ import { SERVICES } from './constants/services.constant';
         }),
         inject: [AppConfigService],
       },
+      {
+        name: SERVICES.UI_CONFIG_SERVICE,
+        imports: [AppConfigModule],
+        useFactory: (configService: AppConfigService) => ({
+          transport: Transport.TCP,
+          options: {
+            host: configService.uiConfigService.host,
+            port: configService.uiConfigService.port,
+          },
+        }),
+        inject: [AppConfigService],
+      },
       // Future microservices will be registered here
-      // Example:
-      // {
-      //   name: SERVICES.INSTRUCTOR_SERVICE,
-      //   imports: [AppConfigModule],
-      //   useFactory: (configService: AppConfigService) => ({
-      //     transport: Transport.TCP,
-      //     options: {
-      //       host: configService.instructorService.host,
-      //       port: configService.instructorService.port,
-      //     },
-      //   }),
-      //   inject: [AppConfigService],
-      // },
     ]),
   ],
   exports: [ClientsModule],

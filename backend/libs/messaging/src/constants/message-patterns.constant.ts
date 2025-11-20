@@ -25,9 +25,33 @@ export const PAYMENT_PATTERNS = {
   // TODO: Add payment service patterns
 } as const;
 
-// UI Config Service Message Patterns (for future implementation)
+// UI Config Service Message Patterns
 export const UI_CONFIG_PATTERNS = {
-  // TODO: Add UI config service patterns
+  // Template patterns
+  GET_TEMPLATES: { cmd: 'ui-config.get-templates' },
+  GET_TEMPLATE_BY_SLUG: { cmd: 'ui-config.get-template-by-slug' },
+  CREATE_TEMPLATE: { cmd: 'ui-config.create-template' },
+
+  // Page patterns
+  LIST_PAGES: { cmd: 'ui-config.list-pages' },
+  GET_PAGE: { cmd: 'ui-config.get-page' },
+  CREATE_PAGE: { cmd: 'ui-config.create-page' },
+  UPDATE_PAGE: { cmd: 'ui-config.update-page' },
+  DELETE_PAGE: { cmd: 'ui-config.delete-page' },
+
+  // Section patterns
+  LIST_SECTIONS: { cmd: 'ui-config.list-sections' },
+  GET_SECTION: { cmd: 'ui-config.get-section' },
+  CREATE_SECTION: { cmd: 'ui-config.create-section' },
+  UPDATE_SECTION: { cmd: 'ui-config.update-section' },
+  DELETE_SECTION: { cmd: 'ui-config.delete-section' },
+  REORDER_SECTIONS: { cmd: 'ui-config.reorder-sections' },
+
+  // Theme patterns
+  GET_THEME: { cmd: 'ui-config.get-theme' },
+  CREATE_OR_UPDATE_THEME: { cmd: 'ui-config.create-or-update-theme' },
+  UPDATE_THEME: { cmd: 'ui-config.update-theme' },
+  DELETE_THEME: { cmd: 'ui-config.delete-theme' },
 } as const;
 
 // Notification Service Message Patterns (for future implementation)

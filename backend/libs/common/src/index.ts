@@ -1,5 +1,6 @@
 // DTOs
 export * from './dto/auth.dto';
+export * from './dto/ui-config.dto';
 
 // Decorators
 export * from './decorators/current-user.decorator';
