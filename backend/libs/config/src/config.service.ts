@@ -28,6 +28,13 @@ export class AppConfigService {
     };
   }
 
+  get emailService(): IMicroserviceConfig {
+    return {
+      host: this.configService.get<string>('EMAIL_SERVICE_HOST', 'localhost'),
+      port: this.configService.get<number>('EMAIL_SERVICE_PORT', 3007),
+    };
+  }
+
   get app(): IAppConfig {
     return {
       port: this.configService.get<number>('API_GATEWAY_PORT', 3000),

@@ -34,3 +34,15 @@ export const UI_CONFIG_PATTERNS = {
 export const NOTIFICATION_PATTERNS = {
   // TODO: Add notification service patterns
 } as const;
+
+// Email Service Message Patterns
+export const EMAIL_PATTERNS = {
+  SEND_RAW: { cmd: 'email.send-raw' },
+  SEND_TEMPLATE: { cmd: 'email.send-template' },
+  USER_VERIFICATION: { cmd: 'email.user-verification' },
+  PASSWORD_RESET: { cmd: 'email.password-reset' },
+  COURSE_PURCHASE_RECEIPT: { cmd: 'email.course-purchase-receipt' },
+  PAYOUT_STATUS: { cmd: 'email.payout-status' },
+  DOMAIN_VERIFICATION: { cmd: 'email.domain-verification' },
+  HEALTH_CHECK: { cmd: 'email.health-check' },
+} as const;
